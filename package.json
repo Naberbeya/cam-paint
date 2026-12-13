@@ -1,0 +1,45 @@
+{
+  "name": "cam-paint",
+  "productName": "Cam Paint",
+  "version": "1.0.0",
+  "description": "Apple Liquid Glass arayüzlü, kaba çizimi kusursuz şekle çeviren masaüstü Paint",
+  "author": "Naberbeya",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "build:main": "esbuild electron/main.ts electron/preload.ts --bundle --platform=node --format=cjs --external:electron --outdir=dist-electron",
+    "build:renderer": "vite build",
+    "build": "tsc --noEmit && npm run build:renderer && npm run build:main",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "e2e": "node e2e/run.mjs",
+    "dist": "npm run build && electron-builder --mac dir"
+  },
+  "build": {
+    "appId": "com.naberbeya.campaint",
+    "productName": "Cam Paint",
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "target": "dir",
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.icns",
+      "identity": null
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.64.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}
